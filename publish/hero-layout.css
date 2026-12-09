@@ -1,0 +1,23 @@
+
+/* Approved homepage hero: viewport fit and logo-aligned Japanese copy. */
+body:not(.inner) .hero-world{--hero-height:100svh;position:relative}
+body:not(.inner) .world-sticky{position:absolute;inset:0 0 auto;height:100svh;min-height:0}
+body:not(.inner) .hero{height:100svh;min-height:0;margin:0;padding:calc(var(--header) + clamp(20px,3svh,38px)) 3vw clamp(20px,3svh,40px);display:grid;grid-template-rows:minmax(0,1fr) auto auto;gap:clamp(14px,2svh,24px)}
+body:not(.inner) .hero .vertical-copy{margin:0 0 0 12vw;align-self:start;position:static;gap:clamp(14px,1.6vw,28px);background:none;padding:0}
+body:not(.inner) .hero .vertical-copy span{font-size:clamp(16px,2.8svh,26px);line-height:1.5;letter-spacing:.15em}
+body:not(.inner) .hero h1{margin:0;row-gap:clamp(8px,1.4svh,16px);line-height:1.06}
+body:not(.inner) .hero h1 span{overflow:visible}
+body:not(.inner) .hero h1 b{font-size:min(10.4vw,12.8svh,162px);line-height:1.06;animation:none}
+body:not(.inner) .hero h1 span:last-child b{font-size:min(9.2vw,11svh,145px);line-height:1.06}
+body:not(.inner) .hero-bottom{margin-top:0;min-height:38px;gap:12px;font-size:12px}
+
+@media(max-width:650px){body:not(.inner) .hero{padding-left:5vw;padding-right:5vw}body:not(.inner) .hero .vertical-copy{margin-left:4vw}body:not(.inner) .hero h1 b{font-size:min(16vw,11svh)}body:not(.inner) .hero h1 span:last-child b{font-size:min(9.4vw,8svh)}body:not(.inner) .hero-bottom .english-full{display:none}}
+@media(min-width:651px) and (max-height:650px){body:not(.inner):not(.top-a):not(.top-b) .hero .vertical-copy span{font-size:16px}body:not(.inner):not(.top-a):not(.top-b) .hero h1 b{font-size:min(9vw,11svh)}body:not(.inner):not(.top-a):not(.top-b) .hero h1 span:last-child b{font-size:min(8vw,10svh)}}
+/* Vertical copy alignment, December 9: center beneath 工株 in the header logo. */
+@media(min-width:901px){
+ body:not(.inner):not(.top-a):not(.top-b) .hero .vertical-copy{
+  margin-left:calc(clamp(154px,15.4vw,217px) * .615);
+  margin-top:clamp(14px,1.6svh,20px);
+  transform:translateX(-50%);
+ }
+}
