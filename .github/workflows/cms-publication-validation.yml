@@ -1,0 +1,12 @@
+name: CMS publication validation
+on:
+  push:
+    branches: [cms-publication-validation-dec12]
+    paths: ['.github/workflows/cms-publication-validation.yml', 'tools/cms-publisher/**']
+permissions:
+  contents: read
+jobs:
+  preparation:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Isolated validation branch ready. Production files are unchanged.'
