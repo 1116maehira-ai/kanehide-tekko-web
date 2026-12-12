@@ -1,0 +1,22 @@
+name: CMS publication validation
+on:
+  push:
+    branches: [cms-publication-validation-dec12]
+    paths: ['.github/workflows/cms-publication-validation.yml', 'tools/cms-publisher/**']
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: cms-validation
+  cancel-in-progress: false
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cms-publication-validation-dec12
+          fetch-depth: 0
+      - name: Validate scoped publication and restoration
+        run: node tools/cms-publisher/run.mjs validation
