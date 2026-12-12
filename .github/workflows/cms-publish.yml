@@ -1,0 +1,48 @@
+name: Publish approved CMS content
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cms-publish.yml', 'tools/cms-publisher/**']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Read explicit publication request
+        id: cms
+        run: node tools/cms-publisher/run.mjs prepare
+      - name: Restore existing video asset
+        if: steps.cms.outputs.has_release == 'true'
+        run: python3 tools/restore-assets.py
+      - uses: actions/configure-pages@v5
+        if: steps.cms.outputs.has_release == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.cms.outputs.has_release == 'true'
+        with:
+          path: publish
+      - uses: actions/deploy-pages@v4
+        if: steps.cms.outputs.has_release == 'true'
+        id: deployment
+      - name: Verify public content
+        if: steps.cms.outputs.has_release == 'true'
+        run: node tools/cms-publisher/run.mjs verify
+      - name: Record interrupted publication
+        if: failure()
+        run: node tools/cms-publisher/run.mjs fail
