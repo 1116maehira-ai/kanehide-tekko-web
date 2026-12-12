@@ -8,6 +8,7 @@ on:
     paths: ['.github/workflows/cms-publish.yml', 'tools/cms-publisher/**']
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -37,9 +38,18 @@ jobs:
         if: steps.cms.outputs.has_release == 'true'
         with:
           path: publish
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Confirm publication artifact is available
+        if: steps.cms.outputs.has_release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: node tools/cms-publisher/wait-artifact.mjs
       - uses: actions/deploy-pages@v4
         if: steps.cms.outputs.has_release == 'true'
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify public content
         if: steps.cms.outputs.has_release == 'true'
         run: node tools/cms-publisher/run.mjs verify
